@@ -232,9 +232,16 @@
         .sitebar .tools{justify-self:end;display:flex}
         .sitebar .brand{justify-self:start;white-space:nowrap;font:700 18px/24px 'Work Sans',system-ui,sans-serif;color:var(--logo);text-decoration:none;letter-spacing:-.01em;padding:10px 0}
         .sitebar .nav{justify-self:center;display:flex;gap:4px;align-items:center}
-        .sitebar .nav a{font:500 15px/20px 'Work Sans',system-ui,sans-serif;color:var(--text);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
-        .sitebar .nav a:hover{color:var(--chip-fg)}
-        .sitebar .nav a[aria-current="page"]{color:var(--primary-text);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+        .sitebar .nav>a,.sitebar .nav-dd-btn{font:500 15px/20px 'Work Sans',system-ui,sans-serif;color:var(--text);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;background:transparent;border:0;cursor:pointer}
+        .sitebar .nav>a:hover,.sitebar .nav-dd-btn:hover,.sitebar .nav-dd-btn[aria-expanded="true"]{color:var(--chip-fg)}
+        .sitebar .nav>a[aria-current="page"],.sitebar .nav-dd-btn[data-active="true"]{color:var(--primary-text);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+        .sitebar .nav-dd{position:relative;display:inline-flex;align-items:center}
+        .sitebar .nav-dd-btn{display:inline-flex;align-items:center;gap:5px}
+        .sitebar .nav-dd-caret{transition:transform .18s ease;opacity:.8}
+        .sitebar .nav-dd-btn[aria-expanded="true"] .nav-dd-caret{transform:rotate(180deg)}
+        .sitebar .nav-dd-menu:not([hidden]){position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);min-width:200px;padding:6px;background:rgb(var(--surface));border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:2px;z-index:60}
+        .sitebar .nav-dd-menu a{font:500 14px/20px 'Work Sans',system-ui,sans-serif;color:var(--text);text-decoration:none;padding:9px 12px;border-radius:8px;white-space:nowrap}
+        .sitebar .nav-dd-menu a:hover{background:var(--chip-bg);color:var(--chip-fg)}
         .icon-btn{width:40px;height:40px;border-radius:12px;background:rgb(var(--surface));border:1px solid var(--line);color:var(--text-muted);display:grid;place-items:center;cursor:pointer}
         .icon-btn:hover{border-color:var(--line-strong)}
         .icon-btn .i-sun{display:none}
@@ -264,7 +271,16 @@
             <nav class="nav" aria-label="Chính">
                 <a href="index.html">Trang chủ</a>
                 <a href="du-an.html" aria-current="page">Dự án</a>
-                <a href="thu-vien.html">Thư viện</a>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">
+                        <span>Thư viện</span>
+                        <svg class="nav-dd-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-dd-menu" hidden>
+                        <a href="ke-sach.html">Kệ sách</a>
+                        <a href="thu-vien.html">Podcast yêu thích</a>
+                    </div>
+                </div>
                 <a href="blog.html">Blog</a>
                 <a href="about.html">Về Minh</a>
             </nav>
@@ -1457,5 +1473,6 @@
         });
     })();
     </script>
+    <script src="menu.js?v=2" defer></script>
 </body>
 </html>

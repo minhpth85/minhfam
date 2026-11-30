@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thư viện · Minh Fam</title>
-<meta name="description" content="Thư viện ebook của Minh Fam: đọc thử miễn phí, đọc ngay trên web, và các bộ combo.">
+<title>Podcast yêu thích · Minh Fam</title>
+<meta name="description" content="Podcast yêu thích được Minh Fam đóng gói thành ebook: đọc thử miễn phí, đọc ngay trên web.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Minh Fam">
-<meta property="og:title" content="Thư viện · Minh Fam">
+<meta property="og:title" content="Podcast yêu thích · Minh Fam">
 <meta property="og:description" content="Ebook của Minh Fam: đọc thử miễn phí, đọc ngay trên web, và các bộ combo.">
 <link rel="icon" type="image/png" href="anh/logo.png">
 <link rel="apple-touch-icon" href="anh/logo.png">
@@ -20,7 +20,7 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="minhfam.css">
+<link rel="stylesheet" href="minhfam.css?v=2">
 <style>
 .pill{font-family:var(--font-sans)}
 /* header: menu canh giữa, luôn dính trên cùng khi cuộn */
@@ -38,11 +38,6 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
 .shelf .cover{width:34%;box-shadow:var(--shadow-md);transform:rotate(-4deg);margin-right:-6%}
 .shelf .cover:nth-child(2){transform:translateY(-14px);z-index:2;width:38%}
 .shelf .cover:nth-child(3){transform:rotate(4deg);margin-right:0;margin-left:-6%}
-/* info strip */
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.strip .item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:24px}
-.strip .ico{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--surface-soft);color:var(--primary-text);display:grid;place-items:center;margin-bottom:14px}
-.strip p{margin:8px 0 0;color:var(--text-muted);font-size:15px;line-height:24px}
 /* toolbar */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -119,7 +114,6 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .shelf{max-width:420px}
-  .strip{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .hero{padding:48px 0 var(--space-12)}
@@ -145,7 +139,16 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
     <nav class="nav" aria-label="Chính">
       <a href="index.html">Trang chủ</a>
       <a href="du-an.html">Dự án</a>
-      <a href="thu-vien.html" aria-current="page">Thư viện</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" data-active="true" aria-expanded="false" aria-haspopup="true">
+          <span>Thư viện</span>
+          <svg class="nav-dd-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dd-menu" hidden>
+          <a href="ke-sach.html">Kệ sách</a>
+          <a href="thu-vien.html" aria-current="page">Podcast yêu thích</a>
+        </div>
+      </div>
       <a href="blog.html">Blog</a>
       <a href="about.html">Về Minh</a>
     </nav>
@@ -164,36 +167,15 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">Thư viện</p>
+      <p class="eyebrow">Podcast yêu thích</p>
       <h1>Những chiếc mỏ neo.</h1>
-      <p class="lead">Đây là tủ tài liệu tinh gọn mình đóng gói lại từ những podcast mà mình thấy nó mang lại giá trị cho người nghe, từ những quyển sách mà đã góp phần thay đổi tư duy của mình để con mắt nhìn cuộc sống của mình được rộng mở hơn. Mỗi cuốn ebook được mình và Claude biên tập lại. Hi vọng nó sẽ được các bạn đón nhận một cách cởi mở.</p>
+      <p class="lead">Được lắng nghe cách người khác đặt câu hỏi, mổ xẻ vấn đề hay nhìn nhận cuộc sống từ một góc độ hoàn toàn mới giúp đầu óc mình mở rộng và linh hoạt hơn rất nhiều. Trang nhỏ này là nơi mình lưu lại những tập podcast đã gợi mở cho mình những suy nghĩ mới, những góc nhìn mới. Mong là nó sẽ được các bạn đón nhận một cách cởi mở.</p>
       <div class="hero-actions">
         <a class="btn" href="#tu-sach">Vào Thư viện</a>
         <a class="btn secondary" id="heroCombo" href="#combo">Xem combo</a>
       </div>
     </div>
     <div class="shelf" id="shelf" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- 2. Dải thông tin -->
-<section class="alt" style="padding:40px 0">
-  <div class="container strip">
-    <div class="item">
-      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
-      <h3>Ebook đọc trên web</h3>
-      <p>Mở là đọc, không cần tải file về máy.</p>
-    </div>
-    <div class="item">
-      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></div>
-      <h3>Đọc thử miễn phí</h3>
-      <p>Mỗi cuốn mở sẵn vài phần đầu để bạn xem có hợp không.</p>
-    </div>
-    <div class="item">
-      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
-      <h3>Cập nhật theo thời gian</h3>
-      <p>Sách được bổ sung khi mình học thêm điều mới.</p>
-    </div>
   </div>
 </section>
 
@@ -258,7 +240,8 @@ try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.docu
     <div class="row">
       <nav class="fnav" aria-label="Chân trang">
         <a href="du-an.html">Dự án cá nhân</a>
-        <a href="thu-vien.html">Thư viện</a>
+        <a href="ke-sach.html">Kệ sách</a>
+        <a href="thu-vien.html">Podcast yêu thích</a>
         <a href="blog.html">Blog</a>
         <a href="about.html">Về Minh</a>
       </nav>
@@ -425,6 +408,6 @@ var IDEA_FORM={
   });
 })();
 </script>
-<script src="menu.js" defer></script>
+<script src="menu.js?v=2" defer></script>
 </body>
 </html>

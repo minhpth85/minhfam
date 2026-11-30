@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kệ sách · Minh Fam</title>
+<meta name="description" content="Kệ sách của Minh Fam: những cuốn sách văn học, mindset và kinh doanh mình đã đọc kèm ghi chú review.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Minh Fam">
+<meta property="og:title" content="Kệ sách · Minh Fam">
+<meta property="og:description" content="Những cuốn sách văn học, mindset và kinh doanh Minh đã đọc kèm review.">
+<link rel="icon" type="image/png" href="anh/logo.png">
+<link rel="apple-touch-icon" href="anh/logo.png">
+<meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a12" media="(prefers-color-scheme: dark)">
+<script>
+try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="minhfam.css?v=2">
+<style>
+/* ===== Token riêng cho Kệ sách (gỗ sáng ấm ở light mode, gỗ óc chó ở dark mode) ===== */
+:root{
+  --wall-bg:#eef3ef;
+  --wall-border:#dbe5de;
+  --wood-top-1:#f3dca8;
+  --wood-top-2:#e2be82;
+  --wood-front-1:#dfb97b;
+  --wood-front-2:#cca05e;
+  --wood-grain:rgba(130,84,32,.12);
+  --wood-edge:#b58644;
+  --bracket-1:#b7c1ba;
+  --bracket-2:#7f8b82;
+  --shelf-shadow:rgba(23,48,29,.20);
+  --book-ground:rgba(46,30,12,.38);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --wall-bg:#132117;
+    --wall-border:#233728;
+    --wood-top-1:#7b5834;
+    --wood-top-2:#5f4123;
+    --wood-front-1:#694828;
+    --wood-front-2:#4f341a;
+    --wood-grain:rgba(255,220,170,.08);
+    --wood-edge:#3a2410;
+    --bracket-1:#546559;
+    --bracket-2:#334037;
+    --shelf-shadow:rgba(0,0,0,.55);
+    --book-ground:rgba(0,0,0,.62);
+  }
+}
+:root[data-theme="dark"]{
+  --wall-bg:#132117;
+  --wall-border:#233728;
+  --wood-top-1:#7b5834;
+  --wood-top-2:#5f4123;
+  --wood-front-1:#694828;
+  --wood-front-2:#4f341a;
+  --wood-grain:rgba(255,220,170,.08);
+  --wood-edge:#3a2410;
+  --bracket-1:#546559;
+  --bracket-2:#334037;
+  --shelf-shadow:rgba(0,0,0,.55);
+  --book-ground:rgba(0,0,0,.62);
+}
+
+/* ===== Hero ===== */
+.hero{padding:var(--space-16) 0 var(--space-8)}
+.hero-copy{max-width:760px}
+.hero-copy .lead{max-width:none}
+.hero-hint{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:9px 15px;border-radius:var(--radius-full);background:var(--surface-soft);color:var(--primary-text);font:500 14px/20px var(--font-sans)}
+.hero-hint svg{flex:none}
+.shelf-jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--surface);color:var(--text-body);font:500 14px/20px var(--font-sans);text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.jump-link:hover{border-color:var(--primary);color:var(--primary-text);background:var(--surface-soft)}
+.jump-link span{font-size:12px;color:var(--text-muted)}
+
+/* ===== Khung tường kệ sách ===== */
+.bookcase-sec{padding:var(--space-8) 0 var(--space-24)}
+.bookcase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.bookcase-head h2{font-size:34px;line-height:42px;margin:0}
+.bookcase-wall{
+  background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.35) 0,transparent 65%),var(--wall-bg);
+  border:1px solid var(--wall-border);
+  border-radius:28px;
+  padding:48px 44px 56px;
+  display:flex;
+  flex-direction:column;
+  gap:64px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),var(--shadow-sm);
+}
+:root[data-theme="dark"] .bookcase-wall{
+  background:radial-gradient(120% 80% at 50% 0%,rgba(108,196,135,.06) 0,transparent 65%),var(--wall-bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow-sm);
+}
+
+/* ===== Từng kệ ===== */
+.shelf-block{scroll-margin-top:88px}
+.shelf-header{margin-bottom:24px}
+.shelf-header h3{font-size:28px;line-height:34px;margin:0}
+
+/* Hàng sách đứng trên kệ (mỗi lượt hiển thị 5 cuốn; >5 cuốn có nút trượt 2 bên) */
+.shelf-stage{position:relative;--shelf-gap:32px;--shelf-pad:18px}
+.shelf-viewport{
+  position:relative;
+  z-index:2;
+  overflow:hidden;
+  padding:26px var(--shelf-pad) 4px;
+  margin-bottom:-4px;
+}
+.shelf-row{
+  display:flex;
+  align-items:flex-end;
+  gap:var(--shelf-gap);
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.shelf-row .book-slot{
+  flex:0 0 calc((100% - 4 * var(--shelf-gap)) / 5);
+  width:calc((100% - 4 * var(--shelf-gap)) / 5);
+  min-width:0;
+}
+
+/* Nút di chuyển trái / phải khi kệ có hơn 5 cuốn */
+.shelf-arrow{
+  position:absolute;
+  top:calc(50% - 14px);
+  transform:translateY(-50%);
+  z-index:8;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--shadow-md);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease;
+}
+.shelf-arrow.prev{left:-26px}
+.shelf-arrow.next{right:-26px}
+.shelf-arrow:hover:not(:disabled){
+  background:var(--primary);
+  border-color:var(--primary);
+  color:var(--on-primary);
+}
+.shelf-arrow:disabled{
+  opacity:.32;
+  cursor:default;
+  box-shadow:none;
+}
+
+/* ===== Thanh kệ gỗ gắn tường (theo ảnh mẫu) ===== */
+.wood-shelf{
+  position:relative;
+  z-index:1;
+  margin-top:-6px;
+  user-select:none;
+}
+.wood-top{
+  height:13px;
+  margin:0 4px;
+  background:linear-gradient(180deg,var(--wood-top-1) 0%,var(--wood-top-2) 100%);
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+.wood-front{
+  position:relative;
+  height:18px;
+  border-radius:2px 2px 4px 4px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 42px,var(--wood-grain) 42px 44px,transparent 44px 96px),
+    repeating-linear-gradient(180deg,transparent 0 4px,var(--wood-grain) 4px 5px,transparent 5px 10px),
+    linear-gradient(180deg,var(--wood-front-1) 0%,var(--wood-front-2) 82%,var(--wood-edge) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    0 12px 20px -4px var(--shelf-shadow),
+    0 4px 8px -2px var(--shelf-shadow);
+}
+/* Hai ke đỡ kim loại dưới 2 đầu kệ gỗ */
+.wood-brackets{
+  position:relative;
+  height:14px;
+  display:flex;
+  justify-content:space-between;
+  padding:0 28px;
+  pointer-events:none;
+}
+.bracket{
+  position:relative;
+  width:18px;
+  height:13px;
+  border-radius:0 0 4px 4px;
+  background:linear-gradient(180deg,var(--bracket-2) 0%,var(--bracket-1) 45%,var(--bracket-2) 100%);
+  box-shadow:0 3px 6px var(--shelf-shadow);
+}
+.bracket::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:6px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:rgba(23,28,24,.38);
+}
+
+/* ===== Cuốn sách trên kệ ===== */
+.book-slot{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+/* Bóng tiếp xúc trên mặt kệ gỗ */
+.book-slot::after{
+  content:"";
+  position:absolute;
+  left:8%;
+  right:6%;
+  bottom:-2px;
+  height:9px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,var(--book-ground) 0%,transparent 74%);
+  z-index:0;
+  transition:transform .28s ease,opacity .28s ease;
+  pointer-events:none;
+}
+.book-slot.is-selected::after{
+  transform:scaleX(.84) translateY(3px);
+  opacity:.55;
+}
+
+.book-btn{
+  position:relative;
+  z-index:2;
+  width:100%;
+  aspect-ratio:2/3;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  transform-origin:50% 94%;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),filter .26s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.book-btn:hover{
+  transform:translateY(-6px);
+}
+.book-btn:focus-visible{
+  outline:none;
+}
+.book-btn:focus-visible .book-cover{
+  box-shadow:0 0 0 3px var(--focus),0 14px 26px rgba(23,48,29,.28);
+}
+
+/* Hiệu ứng động đậy khi bấm vào sách */
+@keyframes bookWiggle{
+  0%  {transform:translateY(0) rotate(0deg) scale(1)}
+  18% {transform:translateY(-11px) rotate(-4.2deg) scale(1.045)}
+  38% {transform:translateY(-14px) rotate(3.4deg) scale(1.055)}
+  58% {transform:translateY(-13px) rotate(-2.1deg) scale(1.05)}
+  78% {transform:translateY(-12px) rotate(1.1deg) scale(1.045)}
+  100%{transform:translateY(-11px) rotate(-0.6deg) scale(1.04)}
+}
+.book-slot.is-selected .book-btn{
+  transform:translateY(-11px) rotate(-0.6deg) scale(1.04);
+  z-index:6;
+}
+.book-slot.is-wiggling .book-btn{
+  animation:bookWiggle .58s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Bìa sách phẳng, gọn gàng */
+.book-cover{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:4px;
+  overflow:hidden;
+  background:var(--b1,#22482b);
+  color:var(--bt,#fbfaf5);
+  box-shadow:0 4px 12px rgba(23,28,24,.18),0 1px 3px rgba(23,28,24,.12);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:16px 14px;
+  transition:box-shadow .26s ease;
+}
+.book-slot.is-selected .book-cover{
+  box-shadow:0 0 0 2px var(--primary),0 16px 28px -6px rgba(23,28,24,.32);
+}
+.book-cover > *{position:relative;z-index:2}
+.book-cover.has-img{
+  padding:0;
+  background:var(--surface);
+}
+.book-cover img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+/* Họa tiết trang trí bìa theo từng kiểu để 15 cuốn đa dạng như sách thật */
+.cover-motif{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.22;
+}
+.book-kicker{
+  font:600 9px/12px var(--font-sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.78;
+}
+.book-title{
+  font:600 17px/21px var(--font-serif);
+  letter-spacing:-.01em;
+  margin:8px 0 0;
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.book-rule{
+  width:24px;
+  height:2px;
+  background:currentColor;
+  opacity:.42;
+  margin-top:10px;
+}
+.book-author{
+  font:500 11px/15px var(--font-sans);
+  opacity:.84;
+  margin-top:auto;
+  padding-top:10px;
+  transition:opacity .18s ease;
+}
+.book-slot.is-selected .book-author{opacity:0}
+
+/* Lớp phủ + nút "Xem review" hiện lên khi bấm vào sách */
+.book-action-pop{
+  position:absolute;
+  left:50%;
+  bottom:12px;
+  z-index:10;
+  transform:translate(-50%,10px) scale(.88);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1);
+  width:calc(100% - 14px);
+  display:flex;
+  justify-content:center;
+}
+.book-slot.is-selected .book-action-pop{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,0) scale(1);
+}
+.review-trigger{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  padding:9px 12px;
+  border-radius:var(--radius-md);
+  border:1px solid rgba(255,255,255,.28);
+  background:var(--primary);
+  color:var(--on-primary);
+  font:600 13px/18px var(--font-sans);
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:0 10px 22px rgba(18,50,5,.36),0 2px 6px rgba(0,0,0,.22);
+  transition:background .15s ease,transform .15s ease;
+}
+.review-trigger:hover{
+  background:var(--primary-hover);
+  transform:translateY(-1px);
+}
+.review-trigger:active{
+  transform:translateY(0);
+}
+.review-trigger svg{flex:none}
+.review-pending{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:8px 10px;
+  border-radius:var(--radius-md);
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(23,48,29,.84);
+  color:#f4faf6;
+  font:500 12px/16px var(--font-sans);
+  white-space:nowrap;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 8px 18px rgba(0,0,0,.28);
+}
+.shelf-note-stars{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  color:var(--accent);
+  vertical-align:-2px;
+  margin-left:8px;
+}
+.shelf-note-stars svg{width:13px;height:13px}
+
+/* Làm dịu nhẹ phần đáy bìa khi nút Xem review hiện lên để nút nổi bật rõ ràng */
+.book-scrim{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  border-radius:4px;
+  background:linear-gradient(180deg,transparent 38%,rgba(15,26,18,.58) 100%);
+  opacity:0;
+  transition:opacity .22s ease;
+  pointer-events:none;
+}
+.book-slot.is-selected .book-scrim{opacity:1}
+
+/* ===== Thanh tóm tắt nhanh dưới kệ khi chọn 1 cuốn ===== */
+.shelf-note{
+  margin-top:16px;
+  padding:14px 20px;
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+  animation:fadeSlide .22s ease both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.shelf-note-text{min-width:0;flex:1}
+.shelf-note-meta{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--primary-text);margin-bottom:2px}
+.shelf-note-title{font:600 18px/24px var(--font-serif);color:var(--text);margin:0}
+.shelf-note-title span{font:400 15px/22px var(--font-sans);color:var(--text-muted);margin-left:8px}
+.shelf-note-teaser{font:400 15px/22px var(--font-serif);color:var(--text-muted);margin:4px 0 0}
+.shelf-note-close{
+  width:34px;height:34px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:transparent;color:var(--text-muted);
+  display:grid;place-items:center;cursor:pointer;flex:none;
+}
+.shelf-note-close:hover{border-color:var(--border-strong);color:var(--text)}
+
+/* ===== Modal đọc Review ===== */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(15,26,18,.56);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  animation:fadeIn .18s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  position:relative;
+  width:100%;
+  max-width:740px;
+  max-height:min(88vh,780px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  box-shadow:0 24px 64px rgba(15,26,18,.32);
+  animation:popUp .24s cubic-bezier(.22,1,.36,1) both;
+}
+.modal-scroll{
+  overflow-y:auto;
+  padding:28px 32px 24px;
+  flex:1;
+}
+@keyframes popUp{
+  from{opacity:0;transform:translateY(14px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-close{
+  position:absolute;
+  top:18px;right:18px;
+  z-index:3;
+  width:40px;height:40px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text-muted);
+  display:grid;place-items:center;
+  cursor:pointer;
+}
+.modal-close:hover{border-color:var(--border-strong);color:var(--text)}
+.modal-top{
+  display:grid;
+  grid-template-columns:136px 1fr;
+  gap:28px;
+  align-items:start;
+  padding-right:36px;
+}
+.modal-cover-wrap{
+  width:136px;
+  aspect-ratio:2/3;
+}
+.modal-cover-wrap .book-cover{
+  padding:14px 12px 12px 18px;
+}
+.modal-cover-wrap .book-title{font-size:15px;line-height:19px}
+.modal-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.modal-rating{display:inline-flex;align-items:center;gap:3px;color:var(--accent)}
+.modal-rating svg{width:15px;height:15px}
+.modal-year{font:500 13px/18px var(--font-sans);color:var(--text-muted)}
+.modal-top h2{font-size:32px;line-height:38px;margin:0 0 6px}
+.modal-author{font:500 15px/22px var(--font-sans);color:var(--text-muted);margin:0 0 14px}
+.modal-quote{
+  margin:0;
+  padding:14px 18px;
+  border-radius:var(--radius-md);
+  background:var(--note-bg);
+  color:var(--text);
+  font:italic 17px/26px var(--font-serif);
+}
+.modal-body{
+  margin-top:24px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+  font:400 18px/30px var(--font-serif);
+  color:var(--text-body);
+}
+.modal-body p{margin:0 0 16px}
+.modal-body p:last-child{margin-bottom:0}
+.modal-takeaway{
+  margin-top:20px;
+  padding:18px 20px;
+  border-radius:var(--radius-md);
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+}
+.modal-takeaway .label{
+  font:600 12px/16px var(--font-sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--primary-text);
+  margin-bottom:8px;
+}
+.modal-takeaway p{margin:0;font:400 16px/25px var(--font-serif);color:var(--text-body)}
+.modal-foot{
+  padding:16px 32px;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  flex:none;
+}
+.modal-nav{display:flex;gap:8px}
+.btn.sm{min-height:38px;padding:7px 14px;font-size:14px;line-height:20px}
+
+/* ===== Ghi chú demo nhỏ cuối trang ===== */
+.demo-strip{padding:0 0 var(--space-20)}
+.demo-box{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo-box p{margin:0;font-size:16px;line-height:25px;color:var(--text-muted);max-width:720px}
+.demo-box strong{color:var(--text);font-weight:600}
+
+/* ===== Responsive ===== */
+@media (max-width:980px){
+  .bookcase-wall{padding:36px 28px 44px;gap:52px}
+  .shelf-stage{--shelf-gap:22px;--shelf-pad:12px}
+  .shelf-arrow{width:36px;height:36px}
+  .shelf-arrow.prev{left:-18px}
+  .shelf-arrow.next{right:-18px}
+  .book-cover{padding:12px 10px 10px 16px}
+  .book-title{font-size:14px;line-height:18px}
+  .book-author{font-size:10px;line-height:13px}
+  .review-trigger{padding:8px 8px;font-size:12px}
+}
+@media (max-width:720px){
+  .hero{padding:40px 0 var(--space-8)}
+  .bookcase-head h2{font-size:26px;line-height:32px}
+  .bookcase-wall{padding:28px 18px 36px;border-radius:20px;gap:44px}
+  .shelf-header h3{font-size:22px;line-height:28px}
+  /* Trên điện thoại: vuốt ngang mượt ngay trên kệ gỗ */
+  .shelf-scroll{
+    overflow-x:auto;
+    margin:0 -10px;
+    padding:6px 10px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .shelf-stage{width:max-content;min-width:680px;--shelf-gap:16px;--shelf-pad:16px}
+  .shelf-viewport{overflow:visible;padding:18px 16px 4px}
+  .shelf-row{transform:none!important}
+  .shelf-row .book-slot{flex:0 0 118px;width:118px}
+  .shelf-arrow{display:none}
+  .modal-scroll{padding:24px 20px 20px}
+  .modal-foot{padding:14px 20px}
+  .modal-top{grid-template-columns:1fr;padding-right:0;gap:18px}
+  .modal-cover-wrap{width:116px}
+  .modal-top h2{font-size:26px;line-height:32px}
+}
+@media (prefers-reduced-motion: reduce){
+  .shelf-row,.book-btn,.book-action-pop,.book-scrim,.shelf-note,.modal-backdrop,.modal-card{transition:none;animation:none}
+  .book-slot.is-wiggling .book-btn{animation:none}
+  .book-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="anh/logo.png" alt="" width="32" height="32">Minh Fam</a>
+    <nav class="nav" aria-label="Chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="du-an.html">Dự án</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" data-active="true" aria-expanded="false" aria-haspopup="true">
+          <span>Thư viện</span>
+          <svg class="nav-dd-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dd-menu" hidden>
+          <a href="ke-sach.html" aria-current="page">Kệ sách</a>
+          <a href="thu-vien.html">Podcast yêu thích</a>
+        </div>
+      </div>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">Về Minh</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Giao diện tối" aria-pressed="false">
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <p class="eyebrow">Kệ sách của Minh</p>
+      <h1>a little escape</h1>
+      <p class="lead">Mình phải thừa nhận mình không hay đọc sách lắm. Nhưng mỗi khi có cơ hội biết tới 1 quyển sách hay, mình thấy là việc đọc sách nó cho mình cái cảm giác được bước ra khỏi guồng quay thường nhật, tạm gác lại những áp lực trên vai để có cơ hội được sống thêm nhiều cuộc đời khác. Cũng nhờ vậy, mình học được cách thấu hiểu hơn những gì người khác đang trải qua. Từ đó, biết điều chỉnh hành vi và cảm xúc của bản thân tốt hơn.</p>
+      <div class="hero-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+        <span>Bấm vào bất kỳ cuốn sách nào trên kệ để chọn và xem review</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bookcase-sec" aria-labelledby="bookcaseHeading">
+  <div class="container">
+    <div class="bookcase-head">
+      <h2 id="bookcaseHeading">Những cuốn sách mình đã và đang đọc</h2>
+      <nav class="shelf-jump" id="shelfJump" aria-label="Chuyển nhanh tới từng kệ"></nav>
+    </div>
+    <div class="bookcase-wall" id="bookcase"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- Modal xem review -->
+<div class="modal-backdrop" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Đóng review">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-scroll" id="modalScroll">
+      <div class="modal-top">
+        <div class="modal-cover-wrap" id="modalCover"></div>
+        <div>
+          <div class="modal-meta">
+            <span class="chip" id="modalShelf"></span>
+            <span class="modal-rating" id="modalRating" aria-label=""></span>
+            <span class="modal-year" id="modalYear"></span>
+          </div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-author" id="modalAuthor"></p>
+          <blockquote class="modal-quote" id="modalQuote"></blockquote>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-takeaway" id="modalTakeawayWrap">
+        <div class="label">Điều mình mang theo</div>
+        <p id="modalTakeaway"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-nav">
+        <button type="button" class="btn secondary sm" id="prevBook">Cuốn trước</button>
+        <button type="button" class="btn secondary sm" id="nextBook">Cuốn sau</button>
+      </div>
+      <button type="button" class="btn sm" id="modalDone">Quay lại kệ sách</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <nav class="fnav" aria-label="Chân trang">
+        <a href="du-an.html">Dự án cá nhân</a>
+        <a href="ke-sach.html">Kệ sách</a>
+        <a href="thu-vien.html">Podcast yêu thích</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">Về Minh</a>
+      </nav>
+      <div class="socials">
+        <a href="https://web.facebook.com/profile.php?id=61596318492128" target="_blank" rel="noopener" aria-label="Facebook của Minh Fam">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>
+        </a>
+        <a href="https://minhfam.substack.com/" target="_blank" rel="noopener" aria-label="Substack của Minh Fam">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 4h15v2.2h-15zM4.5 8.2h15v2.2h-15zM4.5 12.4h15V21l-7.5-4.2L4.5 21z"/></svg>
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram của Minh Fam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="copy">© Minh Fam · Learn in Public</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DANH SÁCH SÁCH TRÊN 3 KỆ
+   - anh: đường dẫn ảnh bìa tiếng Việt trong site/anh/ke-sach/
+   - review: mảng các đoạn văn (hoặc null nếu chưa viết review)
+   - sao: số sao từ 1 đến 5 (hoặc null nếu chưa chấm)
+   ============================================================ */
+var SHELVES = [
+  {
+    id: "ke-van-hoc",
+    ten: "Sách Văn học",
+    nhanNgan: "Văn học",
+    books: [
+      {
+        id: "nam-dieu-uoc-cua-ong-murray",
+        ten: "Năm điều ước của ông Murray",
+        tacgia: "Joe Siple",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/nam-dieu-uoc-cua-ong-murray.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "xu-so-mien-man",
+        ten: "Xứ sở miên man",
+        tacgia: "Jun Phạm",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/xu-so-mien-man.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "den-nho-va-nhung-dua-con-cua-bien",
+        ten: "Đèn Nhỏ và những đứa con của biển",
+        tacgia: "Annet Schaap",
+        trangthai: "Đã đọc",
+        sao: 5,
+        anh: "anh/ke-sach/den-nho-va-nhung-dua-con-cua-bien.jpg",
+        tomtat: "Một câu chuyện cổ tích hiện đại vừa dữ dội như biển cả, vừa ấm áp đến lạ về lòng dũng cảm và cách một đứa trẻ tự thắp sáng thế giới của mình.",
+        trich: "Đừng sợ bóng tối — đôi khi chính trong căn nhà tối nhất ta mới nhận ra ai mới thật sự là quái vật và ai chỉ đang cô đơn.",
+        review: [
+          "Đèn Nhỏ và những đứa con của biển mở đầu bằng một ngọn hải đăng đầy gió muối và cô bé Emilia (Đèn Nhỏ) nhỏ bé nhưng gánh trên vai quá nhiều lo toan của người lớn.",
+          "Điều khiến mình chấm trọn 5 sao là cách Annet Schaap kể chuyện không hề tô hồng: thế giới trong sách có cả sự khắc nghiệt, mất mát, những vết thương khó gọi tên — nhưng đan xen trong đó là tình bạn kỳ lạ, lòng trắc ẩn và sự kiên cường rất lặng lẽ.",
+          "Gấp trang cuối lại, cảm giác đọng lại giống như vừa bước ra từ một giấc mơ mặn vị biển, thấy lòng mình dịu xuống và bao dung hơn với những điều khác biệt quanh mình."
+        ],
+        mangtheo: "Lòng dũng cảm đôi khi không phải là không biết sợ, mà là vẫn giữ được sự tử tế và ánh sáng nhỏ của riêng mình giữa giông bão."
+      },
+      {
+        id: "britt-marie-da-o-day",
+        ten: "Britt-Marie đã ở đây",
+        tacgia: "Fredrik Backman",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/britt-marie-da-o-day.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "tobie-lolness",
+        ten: "Tobie Lolness",
+        tacgia: "Timothée de Fombelle",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/tobie-lolness.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "hai-so-phan",
+        ten: "Hai số phận",
+        tacgia: "Jeffrey Archer",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/hai-so-phan.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "khong-gia-dinh",
+        ten: "Không gia đình",
+        tacgia: "Hector Malot",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/khong-gia-dinh.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "bo-gia",
+        ten: "Bố già",
+        tacgia: "Mario Puzo",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/bo-gia.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "harry-potter",
+        ten: "Harry Potter",
+        tacgia: "J.K. Rowling",
+        trangthai: "Đã đọc",
+        sao: null,
+        anh: "anh/ke-sach/harry-potter.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      }
+    ]
+  },
+  {
+    id: "ke-mindset",
+    ten: "Sách Mindset & Tâm lý",
+    nhanNgan: "Mindset & Tâm lý",
+    books: [
+      {
+        id: "tu-duy-da-trang",
+        ten: "Tư duy dã tràng",
+        tacgia: "Phan Văn Trường",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/tu-duy-da-trang.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "naval-ravikant",
+        ten: "Naval Ravikant",
+        tacgia: "Eric Jorgenson",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/naval-ravikant.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "con-duong-chang-may-ai-di",
+        ten: "Con đường chẳng mấy ai đi",
+        tacgia: "M. Scott Peck",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/con-duong-chang-may-ai-di.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "ao-anh-xa-hoi-du-thua-ket-noi",
+        ten: "Ảo ảnh trong một xã hội dư thừa kết nối",
+        tacgia: "Đinh Đức Hoàng",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/ao-anh-xa-hoi-du-thua-ket-noi.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      }
+    ]
+  },
+  {
+    id: "ke-kinh-doanh",
+    ten: "Sách Kinh doanh",
+    nhanNgan: "Kinh doanh",
+    books: [
+      {
+        id: "kinh-doanh-chuyen-mon",
+        ten: "Kinh doanh chuyên môn của chính mình",
+        tacgia: "Linh Phan",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/kinh-doanh-chuyen-mon.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      },
+      {
+        id: "cuoi-tuan-khoi-nghiep",
+        ten: "Cuối tuần khởi nghiệp",
+        tacgia: "Noah Kagan",
+        trangthai: "Đã & đang đọc",
+        sao: null,
+        anh: "anh/ke-sach/cuoi-tuan-khoi-nghiep.jpg",
+        tomtat: "",
+        trich: "",
+        review: null,
+        mangtheo: ""
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   VẼ KỆ SÁCH & XỬ LÝ TƯƠNG TÁC
+   ============================================================ */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function hasReview(b){
+    return Array.isArray(b.review) && b.review.length > 0;
+  }
+
+  /* Mảng tất cả sách và mảng các sách đã có review */
+  var ALL_BOOKS = [];
+  var REVIEWED_BOOKS = [];
+  SHELVES.forEach(function(shelf){
+    shelf.books.forEach(function(book){
+      var entry = { shelf: shelf, book: book };
+      ALL_BOOKS.push(entry);
+      if(hasReview(book)) REVIEWED_BOOKS.push(entry);
+    });
+  });
+
+  var selectedId = null;
+  var activeReviewIndex = -1;
+  var lastFocusedEl = null;
+  var shelfOffsets = {};
+  var VISIBLE_PER_SHELF = 5;
+
+  function findShelf(shelfId){
+    for(var i = 0; i < SHELVES.length; i++){
+      if(SHELVES[i].id === shelfId) return SHELVES[i];
+    }
+    return null;
+  }
+
+  function syncShelfSlider(shelfId){
+    var shelf = findShelf(shelfId);
+    if(!shelf || shelf.books.length <= VISIBLE_PER_SHELF) return;
+    var block = $(shelfId);
+    if(!block) return;
+    var row = block.querySelector(".shelf-row");
+    var slots = block.querySelectorAll(".book-slot");
+    var prevBtn = block.querySelector(".shelf-arrow.prev");
+    var nextBtn = block.querySelector(".shelf-arrow.next");
+    if(!row || slots.length < 2) return;
+
+    var maxOffset = Math.max(0, shelf.books.length - VISIBLE_PER_SHELF);
+    var offset = Math.max(0, Math.min(maxOffset, shelfOffsets[shelfId] || 0));
+    shelfOffsets[shelfId] = offset;
+
+    var step = slots[1].offsetLeft - slots[0].offsetLeft;
+    row.style.transform = offset > 0 ? "translateX(-" + (offset * step) + "px)" : "";
+    if(prevBtn) prevBtn.disabled = offset === 0;
+    if(nextBtn) nextBtn.disabled = offset >= maxOffset;
+  }
+
+  function slideShelf(shelfId, deltaOrIndex, isAbsolute){
+    var shelf = findShelf(shelfId);
+    if(!shelf || shelf.books.length <= VISIBLE_PER_SHELF) return;
+    var cur = shelfOffsets[shelfId] || 0;
+    shelfOffsets[shelfId] = isAbsolute ? deltaOrIndex : (cur + deltaOrIndex);
+    syncShelfSlider(shelfId);
+  }
+
+  function renderCoverHtml(b){
+    if(b.anh){
+      return '<div class="book-cover has-img"><img src="' + esc(b.anh) + '" alt="Bìa sách ' + esc(b.ten) + '" loading="lazy"></div>';
+    }
+    var style = '--b1:' + esc(b.b1 || '#22482b') + ';--b2:' + esc(b.b2 || '#4a9b60') + ';--bt:' + esc(b.bt || '#fbfaf5');
+    return '<div class="book-cover" style="' + style + '">' +
+      '<div><div class="book-title">' + esc(b.ten) + '</div><div class="book-rule"></div></div>' +
+      '<div class="book-author">' + esc(b.tacgia) + '</div>' +
+    '</div>';
+  }
+
+  function renderStars(count){
+    var out = '';
+    for(var i = 1; i <= 5; i++){
+      var filled = i <= count;
+      out += '<svg viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    }
+    return out;
+  }
+
+  function buildJumpLinks(){
+    $("shelfJump").innerHTML = SHELVES.map(function(shelf){
+      return '<a class="jump-link" href="#' + esc(shelf.id) + '">' +
+        esc(shelf.nhanNgan || shelf.ten) +
+        ' <span>' + shelf.books.length + ' cuốn</span></a>';
+    }).join("");
+  }
+
+  function buildBookcase(){
+    var html = SHELVES.map(function(shelf){
+      var booksHtml = shelf.books.map(function(b){
+        var actionHtml = hasReview(b)
+          ? '<button type="button" class="review-trigger" data-review-id="' + esc(b.id) + '" tabindex="-1">' +
+              '<span>Xem review</span>' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+            '</button>'
+          : '<span class="review-pending">Đang viết review</span>';
+
+        return '<div class="book-slot" data-book-id="' + esc(b.id) + '" data-shelf-id="' + esc(shelf.id) + '">' +
+          '<button type="button" class="book-btn" aria-expanded="false" aria-label="Chọn sách ' + esc(b.ten) + ' của ' + esc(b.tacgia) + '">' +
+            renderCoverHtml(b) +
+            '<span class="book-scrim" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="book-action-pop">' + actionHtml + '</div>' +
+        '</div>';
+      }).join("");
+
+      var hasSlider = shelf.books.length > VISIBLE_PER_SHELF;
+      var arrowsHtml = hasSlider
+        ? '<button type="button" class="shelf-arrow prev" data-slide-shelf="' + esc(shelf.id) + '" data-slide-dir="-1" disabled aria-label="Xem sách phía trước trên kệ ' + esc(shelf.ten) + '">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
+          '</button>' +
+          '<button type="button" class="shelf-arrow next" data-slide-shelf="' + esc(shelf.id) + '" data-slide-dir="1" aria-label="Xem sách tiếp theo trên kệ ' + esc(shelf.ten) + '">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>' +
+          '</button>'
+        : '';
+
+      return '<article class="shelf-block" id="' + esc(shelf.id) + '" aria-labelledby="title-' + esc(shelf.id) + '">' +
+        '<div class="shelf-header">' +
+          '<h3 id="title-' + esc(shelf.id) + '">' + esc(shelf.ten) + '</h3>' +
+        '</div>' +
+        '<div class="shelf-scroll">' +
+          '<div class="shelf-stage">' +
+            arrowsHtml +
+            '<div class="shelf-viewport">' +
+              '<div class="shelf-row">' + booksHtml + '</div>' +
+            '</div>' +
+            '<div class="wood-shelf" aria-hidden="true">' +
+              '<div class="wood-top"></div>' +
+              '<div class="wood-front"></div>' +
+              '<div class="wood-brackets"><span class="bracket"></span><span class="bracket"></span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="shelf-note-slot" id="note-' + esc(shelf.id) + '"></div>' +
+      '</article>';
+    }).join("");
+
+    $("bookcase").innerHTML = html;
+  }
+
+  function findEntry(id){
+    for(var i = 0; i < ALL_BOOKS.length; i++){
+      if(ALL_BOOKS[i].book.id === id) return ALL_BOOKS[i];
+    }
+    return null;
+  }
+
+  function findReviewIndex(id){
+    for(var i = 0; i < REVIEWED_BOOKS.length; i++){
+      if(REVIEWED_BOOKS[i].book.id === id) return i;
+    }
+    return -1;
+  }
+
+  function clearAllNotes(){
+    var slots = document.querySelectorAll(".shelf-note-slot");
+    for(var i = 0; i < slots.length; i++) slots[i].innerHTML = "";
+  }
+
+  function deselectBook(){
+    if(!selectedId) return;
+    var prev = document.querySelector('.book-slot[data-book-id="' + selectedId + '"]');
+    if(prev){
+      prev.classList.remove("is-selected", "is-wiggling");
+      var btn = prev.querySelector(".book-btn");
+      var trigger = prev.querySelector(".review-trigger");
+      if(btn) btn.setAttribute("aria-expanded", "false");
+      if(trigger) trigger.setAttribute("tabindex", "-1");
+    }
+    selectedId = null;
+    clearAllNotes();
+  }
+
+  function selectBook(id){
+    var slot = document.querySelector('.book-slot[data-book-id="' + id + '"]');
+    if(!slot) return;
+
+    if(selectedId && selectedId !== id){
+      deselectBook();
+    }
+
+    selectedId = id;
+    slot.classList.add("is-selected");
+    slot.classList.remove("is-wiggling");
+    void slot.offsetWidth;
+    slot.classList.add("is-wiggling");
+
+    var btn = slot.querySelector(".book-btn");
+    var trigger = slot.querySelector(".review-trigger");
+    if(btn) btn.setAttribute("aria-expanded", "true");
+    if(trigger) trigger.setAttribute("tabindex", "0");
+
+    var entry = findEntry(id);
+    if(entry && entry.shelf.books.length > VISIBLE_PER_SHELF){
+      var bIdx = entry.shelf.books.indexOf(entry.book);
+      var curOff = shelfOffsets[entry.shelf.id] || 0;
+      if(bIdx >= 0 && bIdx < curOff) slideShelf(entry.shelf.id, bIdx, true);
+      else if(bIdx >= curOff + VISIBLE_PER_SHELF) slideShelf(entry.shelf.id, bIdx - VISIBLE_PER_SHELF + 1, true);
+    }
+
+    clearAllNotes();
+    if(entry){
+      var b = entry.book;
+      var s = entry.shelf;
+      var noteSlot = $("note-" + s.id);
+      if(noteSlot){
+        var starsHtml = b.sao ? '<span class="shelf-note-stars" aria-label="Đánh giá ' + b.sao + ' trên 5 sao">' + renderStars(b.sao) + '</span>' : '';
+        var teaser = hasReview(b)
+          ? b.tomtat
+          : "Mình sẽ sớm cập nhật bài review cho cuốn sách này.";
+        noteSlot.innerHTML = '<div class="shelf-note">' +
+          '<div class="shelf-note-text">' +
+            '<div class="shelf-note-meta">' + esc(s.ten) + (b.trangthai ? ' · ' + esc(b.trangthai) : '') + starsHtml + '</div>' +
+            '<p class="shelf-note-title">' + esc(b.ten) + '<span>' + esc(b.tacgia) + '</span></p>' +
+            '<p class="shelf-note-teaser">' + esc(teaser) + '</p>' +
+          '</div>' +
+          '<button type="button" class="shelf-note-close" data-close-note aria-label="Bỏ chọn cuốn sách">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
+          '</button>' +
+        '</div>';
+      }
+    }
+  }
+
+  function openModal(reviewIdx){
+    if(reviewIdx < 0 || reviewIdx >= REVIEWED_BOOKS.length) return;
+    activeReviewIndex = reviewIdx;
+    var entry = REVIEWED_BOOKS[reviewIdx];
+    var b = entry.book;
+    var s = entry.shelf;
+
+    $("modalCover").innerHTML = renderCoverHtml(b);
+    $("modalShelf").textContent = s.ten;
+    if(b.sao){
+      $("modalRating").hidden = false;
+      $("modalRating").innerHTML = renderStars(b.sao);
+      $("modalRating").setAttribute("aria-label", "Đánh giá " + b.sao + " trên 5 sao");
+    } else {
+      $("modalRating").hidden = true;
+    }
+    $("modalYear").textContent = b.trangthai || "";
+    $("modalTitle").textContent = b.ten;
+    $("modalAuthor").textContent = b.tacgia;
+
+    if(b.trich){
+      $("modalQuote").hidden = false;
+      $("modalQuote").textContent = "“" + b.trich + "”";
+    } else {
+      $("modalQuote").hidden = true;
+    }
+    $("modalBody").innerHTML = b.review.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+    if(b.mangtheo){
+      $("modalTakeawayWrap").hidden = false;
+      $("modalTakeaway").textContent = b.mangtheo;
+    } else {
+      $("modalTakeawayWrap").hidden = true;
+    }
+
+    var multi = REVIEWED_BOOKS.length > 1;
+    $("prevBook").hidden = !multi;
+    $("nextBook").hidden = !multi;
+    if(multi){
+      $("prevBook").disabled = reviewIdx === 0;
+      $("nextBook").disabled = reviewIdx === REVIEWED_BOOKS.length - 1;
+    }
+
+    var modal = $("reviewModal");
+    if(modal.hidden){
+      lastFocusedEl = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    $("modalScroll").scrollTop = 0;
+    $("modalClose").focus();
+  }
+
+  function closeModal(){
+    var modal = $("reviewModal");
+    if(modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    activeReviewIndex = -1;
+    if(lastFocusedEl && lastFocusedEl.focus) lastFocusedEl.focus();
+  }
+
+  buildJumpLinks();
+  buildBookcase();
+
+  /* Sự kiện bấm trên kệ sách */
+  $("bookcase").addEventListener("click", function(e){
+    var arrowBtn = e.target.closest("[data-slide-shelf]");
+    if(arrowBtn){
+      slideShelf(arrowBtn.getAttribute("data-slide-shelf"), Number(arrowBtn.getAttribute("data-slide-dir")) || 0, false);
+      return;
+    }
+    var closeNote = e.target.closest("[data-close-note]");
+    if(closeNote){
+      deselectBook();
+      return;
+    }
+    var reviewBtn = e.target.closest(".review-trigger");
+    if(reviewBtn){
+      e.stopPropagation();
+      var idx = findReviewIndex(reviewBtn.getAttribute("data-review-id"));
+      if(idx >= 0) openModal(idx);
+      return;
+    }
+    var bookBtn = e.target.closest(".book-btn");
+    if(bookBtn){
+      var slot = bookBtn.closest(".book-slot");
+      if(slot) selectBook(slot.getAttribute("data-book-id"));
+      return;
+    }
+  });
+
+  window.addEventListener("resize", function(){
+    SHELVES.forEach(function(s){ syncShelfSlider(s.id); });
+  });
+
+  /* Bấm ra ngoài kệ thì bỏ chọn sách */
+  document.addEventListener("click", function(e){
+    if(!selectedId) return;
+    if(!$("reviewModal").hidden) return;
+    if(e.target.closest(".book-slot") || e.target.closest(".shelf-note") || e.target.closest(".shelf-arrow")) return;
+    deselectBook();
+  });
+
+  /* Sự kiện modal */
+  $("modalClose").addEventListener("click", closeModal);
+  $("modalDone").addEventListener("click", closeModal);
+  $("reviewModal").addEventListener("click", function(e){
+    if(e.target === $("reviewModal")) closeModal();
+  });
+  $("prevBook").addEventListener("click", function(){
+    if(activeReviewIndex > 0){
+      var nextIdx = activeReviewIndex - 1;
+      selectBook(REVIEWED_BOOKS[nextIdx].book.id);
+      openModal(nextIdx);
+    }
+  });
+  $("nextBook").addEventListener("click", function(){
+    if(activeReviewIndex < REVIEWED_BOOKS.length - 1){
+      var nextIdx = activeReviewIndex + 1;
+      selectBook(REVIEWED_BOOKS[nextIdx].book.id);
+      openModal(nextIdx);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(!$("reviewModal").hidden) closeModal();
+      else if(selectedId) deselectBook();
+    }
+    if(!$("reviewModal").hidden){
+      if(e.key === "ArrowLeft" && activeReviewIndex > 0) $("prevBook").click();
+      if(e.key === "ArrowRight" && activeReviewIndex < REVIEWED_BOOKS.length - 1) $("nextBook").click();
+    }
+  });
+
+  /* Đổi giao diện sáng / tối */
+  var root = document.documentElement, btn = $("theme");
+  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function isDark(){ var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(mq && mq.matches); }
+  function sync(){
+    var d = isDark();
+    btn.setAttribute("aria-pressed", d ? "true" : "false");
+    btn.setAttribute("aria-label", d ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
+  }
+  sync();
+  if(mq && mq.addEventListener) mq.addEventListener("change", sync);
+  btn.addEventListener("click", function(){
+    var n = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", n);
+    try{ localStorage.setItem("theme", n); }catch(e){}
+    sync();
+  });
+})();
+</script>
+<script src="menu.js?v=2" defer></script>
+</body>
+</html>
