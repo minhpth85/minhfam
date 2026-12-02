@@ -41,8 +41,8 @@ var POSTS=[
    Trang Dự án (du-an.html) vẫn viết tay vì có phần mô tả chi tiết riêng.
    ngoai:true nếu link mở sang trang web khác (mở tab mới).                */
 var PROJECTS=[
-  {id:"cam-nang",ten:"Cẩm nang tâm lý học về giá trị bản thân",mota:"Giải mã vì sao giá trị của mình hay dao động theo thành tích và lời khen, rồi từng bước xây lại một nền móng vững hơn.",nhan:"Cẩm nang đọc trên web",bia:"Giá trị bản thân bền vững",phu:"Tâm lý học · Bài tập thực hành",chips:["Đọc ngay","Cẩm nang tương tác"],cta:"Đọc cẩm nang",link:"camnang-tamlyhoc-giatricanhan.html",ngoai:false,c1:"#8a6421",c2:"#c2923d",noibat:true},
-  {id:"shadow-work",ten:"Shadow Work: 7 ngày đối thoại nội tâm",mota:"Một nhật ký trên web để gọi tên những phần bị cất giấu trong mình, dựa trên khái niệm \"Bóng tối\" của Carl Jung.",nhan:"Hành trình 7 ngày",bia:"Shadow Work",phu:"Đối thoại nội tâm · 15 phút mỗi ngày",chips:["Đã ra mắt","Nhật ký tương tác"],cta:"Bắt đầu hành trình",link:"https://shadowwork-journal.pages.dev/",ngoai:true,c1:"#17301d",c2:"#4a9b60",noibat:true}
+  {id:"cam-nang",ten:"Cẩm nang tâm lý học về giá trị bản thân",mota:"Giải mã vì sao giá trị của mình hay dao động theo thành tích và lời khen, rồi từng bước xây lại một nền móng vững hơn.",nhan:"Cẩm nang đọc trên web",bia:"Giá trị bản thân bền vững",phu:"Tâm lý học · Bài tập thực hành",anh:"anh/du-an-cam-nang.jpg",vitri:"50% 72%",chips:["Đọc ngay","Cẩm nang tương tác"],cta:"Đọc cẩm nang",link:"camnang-tamlyhoc-giatricanhan.html",ngoai:false,c1:"#8a6421",c2:"#c2923d",noibat:true},
+  {id:"shadow-work",ten:"Shadow Work: 7 ngày đối thoại nội tâm",mota:"Một nhật ký trên web để gọi tên những phần bị cất giấu trong mình, dựa trên khái niệm \"Bóng tối\" của Carl Jung.",nhan:"Hành trình 7 ngày",bia:"Shadow Work",phu:"Đối thoại nội tâm · 15 phút mỗi ngày",anh:"anh/du-an-shadow-work.jpg",vitri:"50% 72%",chips:["Đã ra mắt","Nhật ký tương tác"],cta:"Bắt đầu hành trình",link:"https://shadowwork-journal.pages.dev/",ngoai:true,c1:"#17301d",c2:"#4a9b60",noibat:true}
 ];
 
 /* AUTO:PROJECTS:BEGIN (tự sinh từ các file thong-tin.md trong du-an bởi scripts/build.mjs, đừng sửa tay) */
